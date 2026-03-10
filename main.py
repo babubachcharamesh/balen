@@ -412,6 +412,7 @@ BALEN<span style="color: #FFD23F;">.NP</span>
 <a href="#journey" style="color: #EAEAEA; text-decoration: none; font-family: 'Rajdhani', sans-serif; font-weight: 500;">Journey</a>
 <a href="#achievements" style="color: #EAEAEA; text-decoration: none; font-family: 'Rajdhani', sans-serif; font-weight: 500;">Impact</a>
 <a href="#election" style="color: #EAEAEA; text-decoration: none; font-family: 'Rajdhani', sans-serif; font-weight: 500;">2026 Victory</a>
+<a href="#multimedia" style="color: #EAEAEA; text-decoration: none; font-family: 'Rajdhani', sans-serif; font-weight: 500;">Multimedia</a>
 </div>
 </div>
 </div>
@@ -441,7 +442,7 @@ and <strong>first Madhesi leader</strong> to hold the office. A revolution led b
 <div style="color: #FFD23F;">Years Old</div>
 </div>
 <div class="counter-box" style="flex: 1;">
-<div class="metric-value">124</div>
+<div class="metric-value">125</div>
 <div style="color: #FFD23F;">Seats Won</div>
 </div>
 <div class="counter-box" style="flex: 1;">
@@ -527,7 +528,7 @@ with stats_cols[1]:
     st.html("""
 <div class="card stat-card">
 <div style="font-size: 0.9rem; color: #FFD23F; margin-bottom: 0.5rem;">RSP SEATS</div>
-<div class="metric-value">124/165</div>
+<div class="metric-value">125/165</div>
 <div style="font-size: 0.8rem; opacity: 0.8;">Direct election seats</div>
 <div class="progress-bar">
 <div class="progress-fill" style="width: 75%;"></div>
@@ -875,7 +876,7 @@ with col2:
     # Election results visualization
     election_data = pd.DataFrame({
         'Party': ['RSP', 'Nepali Congress', 'CPN-UML', 'NCP', 'Others'],
-        'Seats': [124, 17, 8, 7, 9],
+        'Seats': [125, 17, 8, 7, 9],
         'Color': ['#FF6B35', '#004E89', '#DC143C', '#8B0000', '#666666']
     })
 
@@ -933,9 +934,11 @@ upsets_data = pd.DataFrame({
         'Bimalendra Nidhi',
         'Shankar Pokharel',
         'Bishnu Paudel',
-        'Upendra Yadav'
+        'Upendra Yadav',
+        'Devraj Ghimire',
+        'Mahesh Basnet'
     ],
-    'Party': ['CPN-UML', 'NC', 'NC', 'NC', 'CPN-UML', 'CPN-UML', 'JSP'],
+    'Party': ['CPN-UML', 'NC', 'NC', 'NC', 'CPN-UML', 'CPN-UML', 'JSP','CPN-UML', 'CPN-UML'],
     'Position': [
         '4-time PM, Party Chairman',
         'NC President, PM Candidate',
@@ -943,16 +946,20 @@ upsets_data = pd.DataFrame({
         'Senior NC Leader',
         'UML General Secretary',
         'UML Vice President',
-        'Madhesh Leader'
+        'Madhesh Leader',
+        'Chairman of Parliament',
+        'Secretary of CPN-UML'
     ],
     'Defeated By': [
         'Balen Shah (RSP)',
         'Amaresh Singh (RSP)',
-        'RSP Candidate',
-        'RSP Candidate',
-        'RSP Candidate',
-        'RSP Candidate',
-        'RSP Candidate'
+        'Rubina Acharya (RSP)',
+        'Manish Jha (RSP)',
+        'Bipin Kumar Acharya (RSP)',
+        'Sulabh Kharel (RSP)',
+        'Amar Kant Chaudhary (RSP)',
+        'Indira Rana Magar (RSP)',
+        'Rajiv Khatri (RSP)'
     ]
 })
 
@@ -989,6 +996,77 @@ st.html(f"""
 {"".join([f"<tr><td><strong>{row['Defeated Leader']}</strong></td><td>{row['Party']}</td><td>{row['Position']}</td><td style='color: #FFD23F;'>{row['Defeated By']}</td></tr>" for _, row in upsets_data.iterrows()])}
 </table>
 """)
+
+st.html('<div class="section-divider"></div>')
+
+# MULTIMEDIA ARCHIVE SECTION
+st.html('<div id="multimedia"></div>')
+st.markdown("## 🎬 MULTIMEDIA ARCHIVE: The Cultural Impact")
+
+multi_tabs = st.tabs(["🎵 Popular Music", "🎙️ Interviews", "📢 Key Speeches"])
+
+with multi_tabs[0]:
+    # Row 1: Music
+    m1_col1, m1_col2 = st.columns(2)
+    with m1_col1:
+        st.video("https://www.youtube.com/watch?v=VZfKqojCmeg")
+        st.html('<p style="text-align: center; color: #FF6B35; font-family: \'Orbitron\';">BALIDAN (OFFICIAL MUSIC VIDEO)</p>')
+    with m1_col2:
+        st.video("https://www.youtube.com/watch?v=cQb4UxF7DL8")
+        st.html('<p style="text-align: center; color: #FF6B35; font-family: \'Orbitron\';">AAM NEPALI BUWA (2024 REMAKE)</p>')
+
+    # Row 2: Music
+    m2_col1, m2_col2 = st.columns(2)
+    with m2_col1:
+        st.video("https://www.youtube.com/watch?v=qrNRYmDkDbQ")
+        st.html('<p style="text-align: center; color: #FF6B35; font-family: \'Orbitron\';">LOCAL THITO (OFFICIAL VIDEO)</p>')
+    with m2_col2:
+        st.video("https://www.youtube.com/watch?v=5XkszPOC2Dg")
+        st.html('<p style="text-align: center; color: #FF6B35; font-family: \'Orbitron\';">MARPHA KO MADIRA (FT. SWACHIT SHAKYA)</p>')
+
+    # Row 3: Music (Center-aligned)
+    m3_col1, m3_col2, m3_col3 = st.columns([1, 2, 1])
+    with m3_col2:
+        st.video("https://www.youtube.com/watch?v=1M_14H8Z87Y")
+        st.html('<p style="text-align: center; color: #FF6B35; font-family: \'Orbitron\';">MAN YO UDYO (OFFICIAL VIDEO)</p>')
+
+with multi_tabs[1]:
+    # Row 1: Interviews
+    i1_col1, i1_col2 = st.columns(2)
+    with i1_col1:
+        st.video("https://www.youtube.com/watch?v=UQBWAuoppkw")
+        st.html('<p style="text-align: center; color: #FFD23F; font-family: \'Orbitron\';">ON AIR WITH SANJAY #114</p>')
+    with i1_col2:
+        st.video("https://www.youtube.com/watch?v=K_I9S-R0H6U")
+        st.html('<p style="text-align: center; color: #FFD23F; font-family: \'Orbitron\';">PARADYGM PODCAST #025</p>')
+
+    # Row 2: Interviews
+    i2_col1, i2_col2 = st.columns(2)
+    with i2_col1:
+        st.video("https://www.youtube.com/watch?v=_r8eL5hY_yE")
+        st.html('<p style="text-align: center; color: #FFD23F; font-family: \'Orbitron\';">MO OF EVERYTHING INTERVIEW</p>')
+    with i2_col2:
+        st.video("https://www.youtube.com/watch?v=W-4kE0x501o")
+        st.html('<p style="text-align: center; color: #FFD23F; font-family: \'Orbitron\';">BHUSAN DAHAL ON BALEN SHAH</p>')
+
+with multi_tabs[2]:
+    # Row 1: Speeches
+    s1_col1, s1_col2 = st.columns(2)
+    with s1_col1:
+        st.video("https://www.youtube.com/watch?v=-rNDnlSICJI")
+        st.html('<p style="text-align: center; color: #00FF88; font-family: \'Orbitron\';">JANAKPUR DECLARATION (MAITHILI)</p>')
+    with s1_col2:
+        st.video("https://www.youtube.com/watch?v=5Vv0F0z4v7g")
+        st.html('<p style="text-align: center; color: #00FF88; font-family: \'Orbitron\';">KATHMANDU MAYOR VICTORY SPEECH</p>')
+
+    # Row 2: Speeches
+    s2_col1, s2_col2 = st.columns(2)
+    with s2_col1:
+        st.video("https://www.youtube.com/watch?v=3wJ0Z9z5oP0")
+        st.html('<p style="text-align: center; color: #00FF88; font-family: \'Orbitron\';">DHANGADHI REVOLUTION SPEECH</p>')
+    with s2_col2:
+        st.video("https://www.youtube.com/watch?v=lCJRnlXy6SM")
+        st.html('<p style="text-align: center; color: #00FF88; font-family: \'Orbitron\';">NEPAL HASEKO (ANTHEM PERFORMANCE)</p>')
 
 st.html('<div class="section-divider"></div>')
 
@@ -1231,7 +1309,7 @@ with st.sidebar:
     st.markdown("### Latest Updates")
     st.success("✅ March 2026: Historic election victory")
     st.success("✅ Defeated 4-time PM Oli by 49K+ votes")
-    st.success("✅ RSP wins 124 seats (75% majority)")
+    st.success("✅ RSP wins 125 seats (75% majority)")
 
     st.markdown("---")
     st.caption("Built with ❤️ using Streamlit | Data: March 2026")
